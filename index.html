@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#354725" />
+<title>Hack Computer Lab | Nand to Tetris Capstone</title>
+<style>
+:root{--forest:#354725;--forest-dark:#26371a;--forest-mid:#50643b;--cream:#f1efd9;--paper:#fbf9e9;--paper-2:#e9e6cc;--ink:#2e3824;--muted:#7b8068;--gold:#c3a85d;--line:#dedbc0;--white:#fffef5;--red:#9b4437;--green:#53683d;--shadow:0 14px 36px rgba(27,39,17,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.site-header{position:sticky;top:0;z-index:20;background:rgba(53,71,37,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.13);color:var(--cream)}.header-inner{max-width:1450px;margin:auto;min-height:68px;padding:10px 28px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:12px;min-width:255px}.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--cream);color:var(--forest);display:grid;place-items:center;font-size:20px;font-weight:800}.brand-name{font:600 13px Georgia,serif;letter-spacing:.08em}.brand-sub{font-size:9px;letter-spacing:.12em;opacity:.68;margin-top:3px}.nav{display:flex;gap:4px;align-items:center;justify-content:center;flex:1}.nav button{border:0;background:transparent;color:#d8dccb;padding:9px 13px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.08em}.nav button.active,.nav button:hover{background:var(--cream);color:var(--forest)}.header-parameter{background:rgba(255,255,255,.09);padding:7px 12px;border-radius:9px;text-align:center;font:10px ui-monospace,monospace;white-space:nowrap}.header-parameter b{display:block;color:var(--gold);font-size:11px;margin-top:2px}.header-emulator{border:0;background:var(--cream);color:var(--forest);padding:9px 14px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap}.page{display:none;max-width:1450px;margin:0 auto;padding:28px 30px 50px;min-height:calc(100vh - 70px)}.page.active{display:block}.eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.hero{background:var(--paper);border-radius:18px;padding:34px 38px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;box-shadow:var(--shadow);align-items:center}.hero h1{font:500 clamp(30px,4vw,47px)/1.05 Georgia,serif;margin:12px 0 12px;color:var(--forest-dark)}.hero p{max-width:660px;color:#69705a;line-height:1.65;margin:0}.hero-badge{display:inline-flex;align-items:center;gap:7px;color:var(--forest);font:700 10px ui-monospace,monospace;letter-spacing:.08em}.hero-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}.parameter-card{background:#e8e5cb;border:1px solid #d9d5b8;border-radius:14px;padding:22px}.parameter-card h3{margin:0 0 7px;font:500 18px Georgia,serif}.big-k{font:500 48px Georgia,serif;color:var(--forest);display:inline-block;margin-right:10px;vertical-align:middle}.parameter-card small{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.metric{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:76px}.metric span{display:block;color:var(--muted);font:700 9px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.metric strong{display:block;font:500 20px Georgia,serif;margin-top:8px;color:var(--forest-dark)}.note{background:#eeecd8;border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-top:13px;color:#69705a;line-height:1.55;font-size:12px}.section-heading{color:var(--cream);margin:32px 0 16px}.section-heading h2{font:500 27px Georgia,serif;margin:7px 0}.section-heading p{font-size:12px;color:#d3d8c7;margin:0}.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pillar{background:var(--paper);border-radius:15px;padding:22px;min-height:170px;box-shadow:var(--shadow)}.pillar .icon{width:34px;height:34px;background:#e9e7d1;border-radius:9px;display:grid;place-items:center;color:var(--forest);font-size:16px}.pillar h3{font:500 20px Georgia,serif;margin:15px 0 7px}.pillar p{color:#737862;font-size:12px;line-height:1.55;margin:0}.pillar button,.primary,.secondary,.soft-button{border:0;border-radius:8px;padding:10px 13px;font-size:11px;font-weight:800}.pillar button,.primary{background:var(--forest);color:var(--cream)}.secondary{background:#e8e5cf;color:var(--forest)}.soft-button{background:#f1efd9;color:var(--forest);border:1px solid var(--line)}.page-title{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 0 18px;color:var(--cream);gap:16px}.page-title h1{font:500 31px Georgia,serif;margin:6px 0}.page-title p{color:#d0d5c2;margin:0;font-size:12px}.page-title .step{color:var(--gold);font:700 11px ui-monospace,monospace;letter-spacing:.1em}.card{background:var(--paper);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.card h3{font:500 18px Georgia,serif;margin:0 0 14px}.card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card-header h3{margin:0}.micro{font:10px ui-monospace,monospace;color:var(--muted)}.part-a-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.chip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.chip-card{border:1px solid var(--line);background:#f7f5e4;border-radius:12px;padding:15px}.chip-card .chip-icon{width:29px;height:29px;border-radius:8px;background:#e5e2c9;display:grid;place-items:center;color:var(--forest);margin-bottom:10px}.chip-card strong{display:block;font:500 17px Georgia,serif}.chip-card small{color:var(--muted);font-size:10px;display:block;margin:4px 0 12px}.file-status{font:10px ui-monospace,monospace;color:var(--muted);margin:8px 0}.file-status.loaded{color:var(--green)}.file-picker{display:inline-block;background:var(--forest);color:var(--cream);border-radius:7px;padding:8px 10px;font-size:10px;font-weight:800;cursor:pointer}.file-picker input{display:none}.editor-area{width:100%;min-height:270px;border:1px solid var(--line);border-radius:10px;background:#f8f6e7;color:#2e3824;padding:14px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;outline:none}.editor-area:focus{border-color:#9d9c76;box-shadow:0 0 0 3px rgba(195,168,93,.16)}.test-list{display:grid;gap:9px}.test-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f8f6e7;gap:10px}.test-row strong{font-size:11px}.status-pill{font:9px ui-monospace,monospace;background:#e8e5d2;color:#747963;border-radius:20px;padding:5px 8px}.status-pill.done{background:#dce6cf;color:#38502b}.status-pill.pending{background:#f1e6c7;color:#876b2d}.upload-evidence{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}.upload-evidence label{display:inline-flex;align-items:center;gap:8px;background:#e8e5cf;border-radius:8px;padding:9px 12px;font-weight:800;font-size:10px;cursor:pointer}.upload-evidence input{display:none}.evidence-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.evidence-preview img{width:95px;height:65px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper);border-radius:12px;padding:11px 14px;margin-bottom:16px}.toolbar .eyebrow{margin-right:5px}.toolbar button{border:1px solid var(--line);background:#f5f2df;color:var(--forest);border-radius:7px;padding:8px 10px;font-size:10px;font-weight:800}.toolbar button.selected,.toolbar button:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}.toolbar .toolbar-status{margin-left:auto;font:10px ui-monospace,monospace;color:var(--green)}.assembler-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.code-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.code-header h3{margin:0}.code-actions{display:flex;gap:6px;flex-wrap:wrap}.code-actions button{border:0;border-radius:7px;padding:8px 10px;font-size:10px;font-weight:800}.code-output{background:var(--forest-dark);color:#e7e6cf;border-radius:11px;min-height:295px;max-height:460px;overflow:auto;padding:13px;font:11px/1.7 ui-monospace,monospace}.machine-row{display:grid;grid-template-columns:28px 1fr 64px;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);padding:3px 0}.machine-row:last-child{border-bottom:0}.machine-row .line-no{color:#9fa88c}.machine-row .bits{letter-spacing:.06em}.machine-row .kind{font-size:9px;color:#aeb69b;text-align:right}.output-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}.output-tabs button{background:#ece9d4;border:1px solid var(--line);padding:8px 11px;border-radius:7px;font-size:10px;font-weight:800;color:var(--forest)}.output-tabs button.active{background:var(--forest);color:var(--cream)}.output-panel{display:none}.output-panel.active{display:block}.symbol-table{width:100%;border-collapse:collapse;font:11px ui-monospace,monospace}.symbol-table th,.symbol-table td{text-align:left;border-bottom:1px solid rgba(255,255,255,.12);padding:8px;color:#e9e8d3}.symbol-table th{color:#b5bf9d;font-size:9px;text-transform:uppercase}.error-box{display:none;background:#f7e6df;border:1px solid #e6b6a8;color:#82392e;border-radius:9px;padding:11px 13px;font:11px/1.5 ui-monospace,monospace;margin-bottom:10px;white-space:pre-wrap}.error-box.show{display:block}.output-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font:10px ui-monospace,monospace}.python-info{background:var(--forest-dark);color:#e7e6cf;border-radius:11px;padding:16px;font:11px/1.7 ui-monospace,monospace;white-space:pre-wrap}.part-c-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:16px}.screen-card{padding:18px}.screen-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}.screen-top h3{margin:0;font:700 10px ui-monospace,monospace;letter-spacing:.08em}.screen-wrap{background:var(--forest);border-radius:12px;padding:18px}.screen-canvas{display:block;width:100%;max-width:768px;aspect-ratio:2/1;background:var(--cream);margin:auto;border-radius:5px;image-rendering:pixelated;outline:none}.screen-axis{display:flex;justify-content:space-between;color:#c6cfb2;font:9px ui-monospace,monospace;margin-top:8px}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}.controls button{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#ebe8d3;color:var(--forest);font-size:10px;font-weight:800}.controls button.primary{background:var(--forest);color:var(--cream);border-color:var(--forest)}.controls button.hold{background:#c0a65c;color:#27351d;border-color:#c0a65c;flex:1;min-width:180px;touch-action:none}.speed-control{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font:10px ui-monospace,monospace}.speed-control input{width:88px;accent-color:var(--forest)}.register-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.register{background:#f5f2df;border:1px solid var(--line);border-radius:9px;padding:11px}.register span{display:block;color:var(--muted);font:9px ui-monospace,monospace;text-transform:uppercase}.register strong{display:block;font:500 18px Georgia,serif;color:var(--forest-dark);margin-top:4px}.register.full{grid-column:1/-1}.memory-list{display:grid;gap:7px}.memory-item{background:#f4f1de;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:10px/1.5 ui-monospace,monospace;color:#556044}.memory-item b{color:var(--forest-dark)}.explain-box{background:#f2efd9;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:14px;font-size:11px;line-height:1.55;color:#6b715d}.submission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.download-card{background:var(--paper);border-radius:12px;padding:17px;border:1px solid rgba(255,255,255,.12)}.download-card h3{font:500 17px Georgia,serif;margin:0 0 7px}.download-card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:35px}.download-card button{width:100%;margin-top:8px}.report-outline{background:var(--paper);border-radius:14px;padding:20px;margin-top:16px}.report-outline ol{padding-left:19px;color:#69705a;font-size:12px;line-height:1.8}.footer{max-width:1450px;margin:0 auto;padding:20px 30px 30px;color:#c5ccb7;font:10px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.13)}.toast{position:fixed;right:22px;bottom:22px;z-index:50;background:var(--cream);color:var(--forest);padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.header-inner{flex-wrap:wrap;gap:10px}.brand{min-width:200px;flex:1}.nav{order:3;flex-basis:100%;justify-content:flex-start;overflow:auto}.page{padding:22px 18px 40px}.hero{grid-template-columns:1fr}.part-a-grid,.part-c-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.header-inner{padding:10px 14px}.header-parameter{display:none}.header-emulator{margin-left:auto}.nav button{padding:8px 10px}.page{padding:17px 12px 32px}.hero{padding:23px 20px}.metrics{grid-template-columns:repeat(2,1fr)}.pillar-grid,.chip-grid,.assembler-grid,.submission-grid{grid-template-columns:1fr}.page-title{align-items:flex-start;flex-direction:column}.card{padding:15px}.toolbar .toolbar-status{margin-left:0;flex-basis:100%}.speed-control{margin-left:0}.screen-wrap{padding:9px}.controls button.hold{min-width:100%;order:4}.footer{padding:17px 14px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><div class="brand-mark">▦</div><div><div class="brand-name">HACK COMPUTER LAB</div><div class="brand-sub">NAND TO TETRIS · ETCNTC301 · KRMU</div></div></div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-page="home">HOME</button><button data-page="part-a">PART A</button><button data-page="part-b">PART B</button><button data-page="part-c">PART C</button><button data-page="submission">SUBMISSION</button>
+    </nav>
+    <div class="header-parameter">PERSONAL PARAMETER<b>K = 01</b></div>
+    <button class="header-emulator" data-page="part-c">▶ Box Emulator</button>
+  </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <div class="hero-badge">CAPSTONE PROJECT · NAND TO TETRIS I</div>
+      <h1>Make the computer<br/>draw a box.</h1>
+      <p>Build the Hack computer, assemble Hack machine code, and watch a keyboard-controlled rectangle appear in screen memory. This lab dashboard follows the three project pillars and keeps your K-based requirements visible.</p>
+    </div>
+    <div class="parameter-card">
+      <div class="eyebrow">Calculated personal parameter</div>
+      <div style="margin:9px 0 5px"><span class="big-k">K = 01</span><small>Last two roll-number digits</small></div>
+      <div class="note" style="margin-top:12px"><b>K mod 3 = 1</b> · Additional assembler feature: show a clear error message with the original source line number for an invalid instruction.</div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="metric"><span>Box start row</span><strong>Row 1</strong></div>
+    <div class="metric"><span>Box dimensions</span><strong>32px × 20 rows</strong></div>
+    <div class="metric"><span>Words per row</span><strong>2 words</strong></div>
+    <div class="metric"><span>Screen start address</span><strong>16416</strong></div>
+  </div>
+  <div class="note"><b>Parameter calculation:</b> K = 1. Starting row = 1. Width = 16 × ((1 mod 4) + 1) = 32 pixels. Therefore, each of the 20 rows uses two 16-bit screen words. The first word is RAM[16416] and the second is RAM[16417].</div>
+  <div class="section-heading"><div class="eyebrow" style="color:#c5cdae">01 · CORE ASSIGNMENT STRUCTURE</div><h2>The three pillars of the Hack machine</h2><p>Each section corresponds to one component of the capstone workflow.</p></div>
+  <div class="pillar-grid">
+    <div class="pillar"><div class="icon">▦</div><div class="eyebrow">PART A · HDL</div><h3>Hack Computer</h3><p>Load your CPU, Memory and Computer HDL files, keep test evidence together, and verify the official Hardware Simulator results.</p><button data-page="part-a" style="margin-top:15px">Open Part A →</button></div>
+    <div class="pillar"><div class="icon">&lt;/&gt;</div><div class="eyebrow">PART B · PYTHON</div><h3>Two-Pass Assembler</h3><p>Edit Hack Assembly, resolve labels and variables, generate 16-bit instructions, and see line-numbered errors for invalid commands.</p><button data-page="part-b" style="margin-top:15px">Open Part B →</button></div>
+    <div class="pillar"><div class="icon">▣</div><div class="eyebrow">PART C · BOX</div><h3>Box Program & Emulator</h3><p>Run Box.hack in a browser-based Hack CPU emulator. Hold a key to draw the rectangle and release it to erase.</p><button data-page="part-c" style="margin-top:15px">Open Emulator →</button></div>
+  </div>
+</section>
+
+<section class="page" id="part-a">
+  <div class="page-title"><div><div class="step">01 · PART A</div><h1>Build your Hack computer</h1><p>Load your HDL files and attach evidence from the official Hardware Simulator tests.</p></div><div class="status-pill">HDL tests run in the official simulator</div></div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-header"><h3>Required hardware description files</h3><span class="micro">LOCAL FILE UPLOAD</span></div>
+    <div class="chip-grid">
+      <div class="chip-card"><div class="chip-icon">▦</div><strong>CPU.hdl</strong><small>ALU · A/D registers · PC · control logic</small><label class="file-picker">Choose CPU.hdl<input type="file" accept=".hdl,.txt" data-hdl-file="CPU"></label><div class="file-status" id="status-CPU">No file loaded</div></div>
+      <div class="chip-card"><div class="chip-icon">▤</div><strong>Memory.hdl</strong><small>RAM16K · Screen · Keyboard mapping</small><label class="file-picker">Choose Memory.hdl<input type="file" accept=".hdl,.txt" data-hdl-file="Memory"></label><div class="file-status" id="status-Memory">No file loaded</div></div>
+      <div class="chip-card"><div class="chip-icon">▣</div><strong>Computer.hdl</strong><small>CPU · Memory · ROM32K connections</small><label class="file-picker">Choose Computer.hdl<input type="file" accept=".hdl,.txt" data-hdl-file="Computer"></label><div class="file-status" id="status-Computer">No file loaded</div></div>
+    </div>
+  </div>
+  <div class="part-a-grid">
+    <div class="card">
+      <div class="card-header"><h3>HDL file viewer</h3><span class="micro" id="hdl-file-name">Select a loaded file</span></div>
+      <div class="output-tabs" id="hdl-tabs"><button class="active" data-hdl-tab="CPU">CPU.hdl</button><button data-hdl-tab="Memory">Memory.hdl</button><button data-hdl-tab="Computer">Computer.hdl</button></div>
+      <textarea class="editor-area" id="hdl-editor" spellcheck="false" placeholder="Choose one of your HDL files above to inspect its content here. This viewer does not change your local source file."></textarea>
+      <div class="note">This website can store and display the HDL files you select, but it does not execute the official HDL Hardware Simulator. Run CPU.tst, Memory.tst and Computer.tst in the course simulator, then attach screenshots below.</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Official test evidence</h3><span class="micro">SCREENSHOTS</span></div>
+      <div class="test-list">
+        <div class="test-row"><strong>CPU.tst / CPU.cmp</strong><span class="status-pill" id="test-CPU">Evidence pending</span></div>
+        <div class="test-row"><strong>Memory.tst / Memory.cmp</strong><span class="status-pill" id="test-Memory">Evidence pending</span></div>
+        <div class="test-row"><strong>Computer.tst / Computer.cmp</strong><span class="status-pill" id="test-Computer">Evidence pending</span></div>
+      </div>
+      <div class="upload-evidence"><label>＋ Attach test screenshots<input id="test-screenshots" type="file" accept="image/*" multiple></label><div class="evidence-preview" id="evidence-preview"></div><div class="micro" id="evidence-count" style="margin-top:8px">No evidence attached in this browser session.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="part-b">
+  <div class="page-title"><div><div class="step">02 · PART B</div><h1>Build your Python assembler</h1><p>Two passes: first resolve labels, then translate A-instructions and C-instructions to 16-bit machine code.</p></div><div class="status-pill done">K mod 3 = 1 · Line-numbered errors</div></div>
+  <div class="toolbar"><span class="eyebrow">LOAD PRESET</span><button class="selected" data-preset="box">Box.asm (Capstone)</button><button data-preset="add">Add.asm demo</button><button data-preset="invalid">Invalid instruction test</button><label class="file-picker" style="padding:8px 10px">Load .asm<input id="asm-upload" type="file" accept=".asm,.txt"></label><button id="compare-hack">Compare official .hack<input id="official-hack-upload" type="file" accept=".hack,.txt" hidden></button><span class="toolbar-status" id="assembly-status">● Ready to assemble</span></div>
+  <div class="assembler-grid">
+    <div class="card">
+      <div class="code-header"><h3>Assembly source editor (.asm)</h3><div class="code-actions"><span class="micro" id="source-line-count">64 instructions after assembly</span><button class="primary" id="assemble-now">▶ Assemble</button></div></div>
+      <textarea class="editor-area" id="asm-editor" style="min-height:440px" spellcheck="false"></textarea>
+      <div class="output-footer"><span>Edit the source and press Assemble to recompile.</span><button class="soft-button" id="reset-box-source">Reset to Box.asm</button></div>
+    </div>
+    <div class="card">
+      <div class="code-header"><h3>Assembler output</h3><div class="code-actions"><button class="secondary" id="copy-hack">▢ Copy</button><button class="primary" id="download-hack">↓ .hack</button></div></div>
+      <div class="output-tabs"><button class="active" data-output-tab="machine">16-bit Machine Code (.hack)</button><button data-output-tab="symbols">Symbol Table</button><button data-output-tab="python">Python Script</button></div>
+      <div id="assembly-errors" class="error-box"></div>
+      <div class="output-panel active" id="panel-machine"><div class="code-output" id="machine-output"></div></div>
+      <div class="output-panel" id="panel-symbols"><div class="code-output" style="min-height:295px"><table class="symbol-table"><thead><tr><th>Symbol</th><th>Address</th><th>Type</th></tr></thead><tbody id="symbol-output"></tbody></table></div></div>
+      <div class="output-panel" id="panel-python"><div class="python-info">assembler.py · Python 3
+
+Pass 1: remove comments and blank lines, then map labels to ROM addresses.
+
+Pass 2: encode A-instructions and C-instructions as 16-bit words. New variables begin at RAM[16].
+
+K-dependent feature (K mod 3 = 1): invalid instructions print a clear message with their original source line number, for example:
+
+Line 7: invalid computation in 'Q=M'
+
+The complete runnable Python source is included in the project download.</div><div style="margin-top:11px"><a class="primary" style="display:inline-block" href="assembler.py" download>↓ Download assembler.py</a></div></div>
+      <div class="output-footer"><span id="rom-count">ROM instructions: —</span><span id="label-count">Labels: —</span><span id="variable-count">Variables: —</span><span>Warnings: 0</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="part-c">
+  <div class="page-title"><div><div class="step">03 · PART C</div><h1>Run the Box program</h1><p>Hack screen memory · 512 × 256 pixels · 32 words per row · keyboard register at 24576.</p></div><div class="status-pill done">Box.asm · K = 01</div></div>
+  <div class="part-c-grid">
+    <div class="card screen-card">
+      <div class="screen-top"><h3>▣ HACK SCREEN MEMORY DISPLAY (512 × 256 PIXELS)</h3><span class="micro">Address: SCREEN (16384) to KBD (24576)</span></div>
+      <div class="screen-wrap"><canvas id="hack-screen" class="screen-canvas" width="512" height="256" tabindex="0" aria-label="Hack computer screen emulator"></canvas><div class="screen-axis"><span>Row 0 · Col 0</span><span>Box: Rows 1–20 · Cols 0–31</span><span>Row 255 · Col 511</span></div></div>
+      <div class="controls"><button id="pause-cpu">Ⅱ Pause CPU</button><button id="single-step">▷ Single Step</button><button id="reset-cpu">↺ Reset</button><button class="hold" id="hold-key">HOLD KEY TO DRAW BOX</button><label class="speed-control">Speed <input id="cpu-speed" type="range" min="500" max="10000" step="500" value="3000"><span id="speed-label">3000c/s</span></label></div>
+      <div class="explain-box"><b>How keyboard polling works:</b> The program repeatedly reads RAM[24576] (KBD). When its value is greater than zero, the CPU writes −1 to two words in each of 20 screen rows. Releasing the key sets KBD to zero; the program then writes 0 to those same 40 words and returns to keyboard polling. Click the screen and press a key, or hold the gold button.</div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card"><div class="card-header"><h3>Live CPU registers</h3><span class="micro" id="cycle-count">Cycle #0</span></div><div class="register-grid">
+        <div class="register"><span>Program counter</span><strong id="reg-pc">PC = 0</strong></div><div class="register"><span>A-register</span><strong id="reg-a">A = 0</strong></div><div class="register"><span>D-register</span><strong id="reg-d">D = 0</strong></div><div class="register"><span>KBD memory</span><strong id="reg-kbd">RAM[24576] = 0</strong></div><div class="register full"><span>ROM instruction code</span><strong id="reg-instruction" style="font:12px ui-monospace,monospace;letter-spacing:.08em">0000000000000000</strong></div>
+      </div></div>
+      <div class="card"><div class="card-header"><h3>Screen memory address monitor</h3><span class="micro">LIVE RAM WORDS</span></div><div class="memory-list" id="memory-monitor"></div><div class="note">Row 1 starts at SCREEN + 32 = 16416. Each row occupies 32 words; this box writes words 0 and 1 only, then advances by 32 for the next row.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="submission">
+  <div class="page-title"><div><div class="step">04 · SUBMISSION</div><h1>Project files & report</h1><p>Download the starter project files, then place them in a folder named <b>capstone</b> in your laboratory GitHub repository.</p></div><div class="status-pill">Individual submission</div></div>
+  <div class="submission-grid">
+    <div class="download-card"><div class="eyebrow">PART B · PYTHON</div><h3>assembler.py</h3><p>Two-pass Hack assembler with K-dependent line-numbered validation errors.</p><a class="primary" style="display:block;text-align:center" href="assembler.py" download>↓ Download</a></div>
+    <div class="download-card"><div class="eyebrow">PART C · SOURCE</div><h3>Box.asm</h3><p>Keyboard-controlled box: row 1, 20 rows high and 32 pixels wide.</p><a class="primary" style="display:block;text-align:center" href="Box.asm" download>↓ Download</a></div>
+    <div class="download-card"><div class="eyebrow">PART C · MACHINE CODE</div><h3>Box.hack</h3><p>64 assembled 16-bit Hack instructions generated from Box.asm.</p><a class="primary" style="display:block;text-align:center" href="Box.hack" download>↓ Download</a></div>
+    <div class="download-card"><div class="eyebrow">WEBSITE · FRONT END</div><h3>index.html</h3><p>Standalone responsive project dashboard and interactive browser emulator.</p><a class="primary" style="display:block;text-align:center" href="index.html" download>↓ Download</a></div>
+    <div class="download-card"><div class="eyebrow">DOCUMENTATION</div><h3>README.md</h3><p>Parameter calculations, local run instructions and GitHub Pages steps.</p><a class="primary" style="display:block;text-align:center" href="README.md" download>↓ Download</a></div>
+    <div class="download-card"><div class="eyebrow">FULL PROJECT</div><h3>Project ZIP</h3><p>One package containing the website, Python assembler, and Box program files.</p><a class="primary" style="display:block;text-align:center" href="capstone-project.zip" download>↓ Download ZIP</a></div>
+  </div>
+  <div class="report-outline"><div class="eyebrow">3–4 PAGE REPORT CHECKLIST</div><h3 style="font:500 21px Georgia,serif;margin:8px 0">Suggested report structure</h3><ol><li>Cover details: name, roll number, course, and personal parameter K = 01.</li><li>Part A: explain CPU, Memory and Computer HDL connections; insert official CPU, Memory and Computer test screenshots.</li><li>Part B: explain both assembler passes, symbol table, variable allocation from RAM[16], and the K mod 3 = 1 invalid-instruction error feature.</li><li>Part C: show calculations — row 1, height 20, width 32 pixels, 2 words per row, start address 16416 — and include the working emulator screenshot.</li><li>Describe one programming mistake, the correction, and how you tested the final program.</li></ol>
+    <div class="note"><b>Important:</b> The three HDL files and their official test screenshots must come from your own completed Hardware Simulator work. This website does not fabricate HDL test results. Add your name, full roll number and GitHub repository URL before final submission.</div>
+  </div>
+</section>
+</main>
+<footer class="footer"><span>HACK COMPUTER LAB · NAND TO TETRIS I · ETCNTC301</span><span>Personal parameter K = 01 · School of Engineering & Technology</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const K=1, START_ROW=1, BOX_HEIGHT=20, BOX_WORDS=2, SCREEN=16384, KBD=24576;
+const DEFAULT_BOX_ASM = `// CAPSTONE: MAKE THE COMPUTER DRAW A BOX
+// Personal number K = 01
+// Start row = 1; height = 20 rows; width = 32 pixels (2 words per row).
+// Screen row 1 begins at SCREEN + (32 * 1) = RAM[16416].
+// Keyboard pressed: draw black; keyboard released: erase and keep polling.
+
+(POLL_KEY)
+    @KBD
+    D=M
+    @DRAW_BOX
+    D;JGT
+    @POLL_KEY
+    0;JMP
+
+(DRAW_BOX)
+    // R13 points to the first word of screen row 1.
+    @SCREEN
+    D=A
+    @32
+    D=D+A
+    @R13
+    M=D
+
+    // R14 stores the number of rows remaining.
+    @20
+    D=A
+    @R14
+    M=D
+
+(DRAW_ROW)
+    @R13
+    A=M
+    M=-1
+    A=A+1
+    M=-1
+
+    @R13
+    D=M
+    @32
+    D=D+A
+    @R13
+    M=D
+
+    @R14
+    MD=M-1
+    @DRAW_ROW
+    D;JGT
+
+(WAIT_FOR_RELEASE)
+    @KBD
+    D=M
+    @WAIT_FOR_RELEASE
+    D;JGT
+    @CLEAR_BOX
+    0;JMP
+
+(CLEAR_BOX)
+    // Reset R13 to the first word of screen row 1.
+    @SCREEN
+    D=A
+    @32
+    D=D+A
+    @R13
+    M=D
+
+    @20
+    D=A
+    @R14
+    M=D
+
+(CLEAR_ROW)
+    @R13
+    A=M
+    M=0
+    A=A+1
+    M=0
+
+    @R13
+    D=M
+    @32
+    D=D+A
+    @R13
+    M=D
+
+    @R14
+    MD=M-1
+    @CLEAR_ROW
+    D;JGT
+
+    @POLL_KEY
+    0;JMP`;
+const ADD_DEMO=`// Computes RAM[0] = 2 + 3
+@2
+D=A
+@3
+D=D+A
+@0
+M=D`;
+const INVALID_DEMO=`// K mod 3 = 1: this invalid instruction should show its source line
+@2
+D=A
+@3
+D=D+A
+BAD=Q
+@0
+M=D`;
+const COMP={"0":"0101010","1":"0111111","-1":"0111010","D":"0001100","A":"0110000","M":"1110000","!D":"0001101","!A":"0110001","!M":"1110001","-D":"0001111","-A":"0110011","-M":"1110011","D+1":"0011111","A+1":"0110111","M+1":"1110111","D-1":"0001110","A-1":"0110010","M-1":"1110010","D+A":"0000010","D+M":"1000010","D-A":"0010011","D-M":"1010011","A-D":"0000111","M-D":"1000111","D&A":"0000000","D&M":"1000000","D|A":"0010101","D|M":"1010101"};
+const JUMP={"":"000","JGT":"001","JEQ":"010","JGE":"011","JLT":"100","JNE":"101","JLE":"110","JMP":"111"};
+const PREDEFINED={SP:0,LCL:1,ARG:2,THIS:3,THAT:4,SCREEN:16384,KBD:24576};
+for(let i=0;i<16;i++)PREDEFINED['R'+i]=i;
+let currentAssembly=null, hdlFiles={}, hdlCurrent='CPU', activePage='home', activePreset='box';
+function cleanSource(src){return src.split(/\r?\n/).map((raw,i)=>({line:i+1,text:raw.split('//')[0].replace(/\s+/g,'').trim()})).filter(x=>x.text);}
+function validSymbol(s){return /^[A-Za-z_.$:][A-Za-z0-9_.$:]*$/.test(s);}
+function assembleHack(src){
+  const lines=cleanSource(src), symbols={...PREDEFINED}, instructions=[], errors=[];let rom=0;
+  for(const item of lines){const s=item.text;if(s.startsWith('(')||s.endsWith(')')){if(!(s.startsWith('(')&&s.endsWith(')')&&s.indexOf('(')===0&&s.indexOf(')')===s.length-1&&s.indexOf('(',1)===-1)){errors.push(`Line ${item.line}: invalid label declaration '${s}'`);continue;}const label=s.slice(1,-1);if(!validSymbol(label))errors.push(`Line ${item.line}: invalid label name '${label}'`);else if(Object.prototype.hasOwnProperty.call(symbols,label))errors.push(`Line ${item.line}: duplicate or reserved label '${label}'`);else symbols[label]=rom;}else{instructions.push(item);rom++;}}
+  if(errors.length)throw new Error(errors.join('\n'));
+  const variables={}, machine=[];
+  for(const item of instructions){const s=item.text;try{if(s.startsWith('@')){const value=s.slice(1);let address;if(/^\d+$/.test(value))address=Number(value);else if(validSymbol(value)){if(Object.prototype.hasOwnProperty.call(symbols,value))address=symbols[value];else if(Object.prototype.hasOwnProperty.call(variables,value))address=variables[value];else{address=16+Object.keys(variables).length;if(address>32767)throw new Error('variable address space exhausted');variables[value]=address;}}else throw new Error(`invalid A-instruction '@${value}'`);if(address<0||address>32767)throw new Error('A-instruction address must be between 0 and 32767');machine.push(address.toString(2).padStart(16,'0'));}else{if((s.match(/;/g)||[]).length>1||(s.match(/=/g)||[]).length>1)throw new Error(`invalid instruction '${s}'`);let left=s,jump='';if(s.includes(';'))[left,jump]=s.split(';');let dest='',comp=left;if(left.includes('='))[dest,comp]=left.split('=');if(dest&&(!/^[ADM]+$/.test(dest)||new Set(dest).size!==dest.length))throw new Error(`invalid destination in '${s}'`);if(!Object.prototype.hasOwnProperty.call(COMP,comp))throw new Error(`invalid computation in '${s}'`);if(!Object.prototype.hasOwnProperty.call(JUMP,jump))throw new Error(`invalid jump field in '${s}'`);const db=(dest.includes('A')?'1':'0')+(dest.includes('D')?'1':'0')+(dest.includes('M')?'1':'0');machine.push('111'+COMP[comp]+db+JUMP[jump]);}}catch(err){errors.push(`Line ${item.line}: ${err.message}`);}}
+  if(errors.length)throw new Error(errors.join('\n'));
+  const labelSymbols=Object.entries(symbols).filter(([name])=>!Object.prototype.hasOwnProperty.call(PREDEFINED,name));
+  return {machine,symbols,variables,labelSymbols,instructionLines:instructions.length};
+}
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),2400);}
+function showPage(name){activePage=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='part-c'){loadRomFromEditor();running=true;updatePauseButton();} }
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+// Part A: local HDL file preview and test-evidence thumbnails.
+document.querySelectorAll('[data-hdl-file]').forEach(input=>input.addEventListener('change',()=>{const file=input.files[0];if(!file)return;const kind=input.dataset.hdlFile;const reader=new FileReader();reader.onload=()=>{hdlFiles[kind]=reader.result;document.getElementById('status-'+kind).textContent=`Loaded · ${file.name}`;document.getElementById('status-'+kind).classList.add('loaded');selectHdl(kind);};reader.readAsText(file);}));
+function selectHdl(kind){hdlCurrent=kind;document.querySelectorAll('[data-hdl-tab]').forEach(b=>b.classList.toggle('active',b.dataset.hdlTab===kind));document.getElementById('hdl-file-name').textContent=hdlFiles[kind]!==undefined?kind+'.hdl':'No file loaded';document.getElementById('hdl-editor').value=hdlFiles[kind]??'';}
+document.querySelectorAll('[data-hdl-tab]').forEach(b=>b.addEventListener('click',()=>selectHdl(b.dataset.hdlTab)));
+document.getElementById('hdl-editor').addEventListener('input',e=>{if(hdlFiles[hdlCurrent]!==undefined)hdlFiles[hdlCurrent]=e.target.value;});
+document.getElementById('test-screenshots').addEventListener('change',e=>{const files=[...e.target.files];const box=document.getElementById('evidence-preview');box.innerHTML='';files.forEach(file=>{const img=document.createElement('img');img.alt=file.name;img.src=URL.createObjectURL(file);img.title=file.name;box.appendChild(img);});document.getElementById('evidence-count').textContent=`${files.length} screenshot(s) attached in this browser session. Keep the original images for your report.`;if(files.length){['CPU','Memory','Computer'].forEach((v,i)=>{if(files.length>i){const el=document.getElementById('test-'+v);el.textContent='Screenshot attached';el.classList.add('pending');}});}});
+// Part B: assembler controls.
+const asmEditor=document.getElementById('asm-editor');asmEditor.value=DEFAULT_BOX_ASM;
+function setAsmStatus(msg,ok=true){const el=document.getElementById('assembly-status');el.textContent=(ok?'● ':'⚠ ')+msg;el.style.color=ok?'var(--green)':'var(--red)';}
+function compileEditor(){const error=document.getElementById('assembly-errors');error.classList.remove('show');try{currentAssembly=assembleHack(asmEditor.value);renderAssembly(currentAssembly);setAsmStatus('100% assembled cleanly',true);document.getElementById('source-line-count').textContent=currentAssembly.instructionLines+' ROM instructions';return true;}catch(err){currentAssembly=null;error.textContent=err.message;error.classList.add('show');document.getElementById('machine-output').innerHTML='';document.getElementById('symbol-output').innerHTML='';setAsmStatus('Assembly error · inspect line number',false);return false;}}
+function renderAssembly(result){const out=document.getElementById('machine-output');out.innerHTML='';result.machine.forEach((bits,i)=>{const row=document.createElement('div');row.className='machine-row';row.innerHTML=`<span class="line-no">${String(i).padStart(2,'0')}</span><span class="bits">${bits}</span><span class="kind">${bits.startsWith('0')?'A-instr':'C-instr'}</span>`;out.appendChild(row);});const tbody=document.getElementById('symbol-output');tbody.innerHTML='';result.labelSymbols.forEach(([name,address])=>addSymbolRow(tbody,name,address,'Label'));Object.entries(result.variables).forEach(([name,address])=>addSymbolRow(tbody,name,address,'Variable'));if(!tbody.children.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="3">No labels or variables detected.</td>';tbody.appendChild(tr);}document.getElementById('rom-count').textContent='ROM Instructions: '+result.machine.length;document.getElementById('label-count').textContent='Labels: '+result.labelSymbols.length;document.getElementById('variable-count').textContent='Variables: '+Object.keys(result.variables).length;}
+function addSymbolRow(tbody,name,address,type){const tr=document.createElement('tr');tr.innerHTML=`<td>${name}</td><td>${address}</td><td>${type}</td>`;tbody.appendChild(tr);}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');activePreset=b.dataset.preset;asmEditor.value=b.dataset.preset==='box'?DEFAULT_BOX_ASM:b.dataset.preset==='add'?ADD_DEMO:INVALID_DEMO;compileEditor();}));
+document.getElementById('reset-box-source').addEventListener('click',()=>{activePreset='box';document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('selected',x.dataset.preset==='box'));asmEditor.value=DEFAULT_BOX_ASM;compileEditor();});
+asmEditor.addEventListener('input',()=>{setAsmStatus('Source changed · assemble to update',true);});
+document.getElementById('assemble-now').addEventListener('click',()=>{if(compileEditor())showToast('Assembly completed successfully.');});
+document.getElementById('asm-upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{activePreset='uploaded';asmEditor.value=r.result;document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('selected'));compileEditor();};r.readAsText(f);});
+document.querySelectorAll('[data-output-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-output-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.output-panel').forEach(x=>x.classList.toggle('active',x.id==='panel-'+b.dataset.outputTab));}));
+document.getElementById('copy-hack').addEventListener('click',async()=>{if(!compileEditor())return;try{await navigator.clipboard.writeText(currentAssembly.machine.join('\n')+'\n');showToast('Machine code copied.');}catch{showToast('Clipboard access is unavailable in this browser.');}});
+function downloadText(name,text,type='text/plain'){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+document.getElementById('download-hack').addEventListener('click',()=>{if(!compileEditor())return;downloadText('Box.hack',currentAssembly.machine.join('\n')+'\n');});
+document.getElementById('compare-hack').addEventListener('click',()=>document.getElementById('official-hack-upload').click());
+document.getElementById('official-hack-upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(!currentAssembly&&!compileEditor())return;const official=r.result.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const generated=currentAssembly.machine;let mismatch=-1;for(let i=0;i<Math.max(official.length,generated.length);i++){if(official[i]!==generated[i]){mismatch=i;break;}}if(mismatch===-1)showToast(`Exact match · ${generated.length} machine instructions.`);else showToast(`Mismatch at instruction ${mismatch}: generated ${generated[mismatch]??'—'} / official ${official[mismatch]??'—'}`);};r.readAsText(f);});
+// Hack CPU emulator.
+const canvas=document.getElementById('hack-screen'),ctx=canvas.getContext('2d');let ram=new Uint16Array(32768),rom=[],cpu={A:0,D:0,PC:0,cycles:0,last:0},running=true,keyHeld=false,speed=3000,lastFrame=performance.now(),accumulator=0;
+function loadRomFromEditor(){const source=activePreset==='box'?asmEditor.value:DEFAULT_BOX_ASM;try{const result=assembleHack(source);rom=result.machine.map(x=>parseInt(x,2));resetCPU();return true;}catch(err){rom=[];running=false;updatePauseButton();showToast('Box.asm could not be assembled: '+err.message);return false;}}
+function resetCPU(){ram.fill(0);cpu={A:0,D:0,PC:0,cycles:0,last:0};ram[KBD]=0;keyHeld=false;renderScreen();updateCpuUI();}
+function alu(comp,oldA){let x=cpu.D&65535;const a=(comp>>6)&1;let y=a?(ram[oldA&32767]||0):(oldA&65535);if((comp>>5)&1)x=0;if((comp>>4)&1)x=(~x)&65535;if((comp>>3)&1)y=0;if((comp>>2)&1)y=(~y)&65535;let out=((comp>>1)&1)?(x+y):(x&y);out&=65535;if(comp&1)out=(~out)&65535;return out;}
+function cpuStep(){if(!rom.length)return;let instr=rom[cpu.PC];if(instr===undefined){cpu.PC=0;instr=rom[0]??0;}cpu.last=instr;if((instr&0x8000)===0){cpu.A=instr&0x7fff;cpu.PC=(cpu.PC+1)%32768;}else{const oldA=cpu.A&0x7fff,comp=(instr>>6)&0x7f,dest=(instr>>3)&7,jump=instr&7,out=alu(comp,oldA);if(dest&1)ram[oldA]=out;if(dest&2)cpu.D=out;if(dest&4)cpu.A=out;const signed=out&0x8000?out-65536:out;const take=jump===7||(jump===1&&signed>0)||(jump===2&&signed===0)||(jump===3&&signed>=0)||(jump===4&&signed<0)||(jump===5&&signed!==0)||(jump===6&&signed<=0);cpu.PC=take?oldA:((cpu.PC+1)&0x7fff);}cpu.cycles++;}
+function renderScreen(){ctx.fillStyle='#f1efd9';ctx.fillRect(0,0,512,256);ctx.fillStyle='#1b2115';for(let row=0;row<256;row++){const base=SCREEN+row*32;for(let col=0;col<32;col++){const word=ram[base+col];if(!word)continue;for(let bit=0;bit<16;bit++){if(word&(1<<bit))ctx.fillRect(col*16+bit,row,1,1);}}}}
+function updateCpuUI(){const pc=cpu.PC&32767,a=cpu.A&65535,d=cpu.D&65535;document.getElementById('reg-pc').textContent='PC = '+pc;document.getElementById('reg-a').textContent='A = '+a;document.getElementById('reg-d').textContent='D = '+d;document.getElementById('reg-kbd').textContent='RAM[24576] = '+ram[KBD];document.getElementById('reg-instruction').textContent=(cpu.last>>>0).toString(2).padStart(16,'0');document.getElementById('cycle-count').textContent='Cycle #'+cpu.cycles.toLocaleString();const items=document.getElementById('memory-monitor');const addresses=[16416,16417,16448,16449,17024,17025];items.innerHTML='';addresses.forEach(addr=>{const row=Math.floor((addr-SCREEN)/32),word=(addr-SCREEN)%32;const v=ram[addr];const div=document.createElement('div');div.className='memory-item';div.innerHTML=`<b>RAM[${addr}]</b> · Row ${row}, Word ${word}: ${v===65535?'-1 (0xFFFF / Black)':v===0?'0 (0x0000 / White)':' '+v+' (0x'+v.toString(16).toUpperCase().padStart(4,'0')+')'}`;items.appendChild(div);});}
+function updatePauseButton(){document.getElementById('pause-cpu').textContent=running?'Ⅱ Pause CPU':'▶ Run CPU';}
+document.getElementById('pause-cpu').addEventListener('click',()=>{running=!running;updatePauseButton();});
+document.getElementById('single-step').addEventListener('click',()=>{running=false;updatePauseButton();cpuStep();renderScreen();updateCpuUI();});
+document.getElementById('reset-cpu').addEventListener('click',()=>{resetCPU();running=true;updatePauseButton();showToast('CPU reset to PC 0.');});
+document.getElementById('cpu-speed').addEventListener('input',e=>{speed=Number(e.target.value);document.getElementById('speed-label').textContent=speed+'c/s';});
+function setKey(value){ram[KBD]=value?Math.max(1,Number(value)||65):0;keyHeld=!!value;}
+const hold=document.getElementById('hold-key');hold.addEventListener('pointerdown',e=>{e.preventDefault();hold.setPointerCapture?.(e.pointerId);setKey(65);hold.textContent='KEY HELD · RELEASE TO ERASE';});function releaseHold(){setKey(0);hold.textContent='HOLD KEY TO DRAW BOX';}['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hold.addEventListener(ev,releaseHold));
+function isEditableTarget(target){return target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName));}
+window.addEventListener('keydown',e=>{if(activePage!=='part-c'||isEditableTarget(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;if(['F5','F12'].includes(e.key))return;setKey(e.key.length===1?e.key.toUpperCase().charCodeAt(0):65);});window.addEventListener('keyup',e=>{if(activePage==='part-c'&&!isEditableTarget(e.target)){setKey(0);}});window.addEventListener('blur',()=>{setKey(0);releaseHold();});
+function animationFrame(now){const delta=Math.min(100,now-lastFrame);lastFrame=now;if(running&&rom.length){accumulator+=delta*speed/1000;const cycles=Math.min(20000,Math.floor(accumulator));for(let i=0;i<cycles;i++)cpuStep();accumulator-=cycles;if(cycles){renderScreen();updateCpuUI();}}requestAnimationFrame(animationFrame);}
+// Initialise the project view and boot the assembled Box.hack program.
+compileEditor();loadRomFromEditor();updatePauseButton();requestAnimationFrame(animationFrame);
+</script>
+</body>
+</html>
